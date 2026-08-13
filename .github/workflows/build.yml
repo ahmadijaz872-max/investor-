@@ -24,6 +24,24 @@ jobs:
         pip install --upgrade pip setuptools
         pip install "buildozer==1.5.0" "cython==0.29.33"
 
+    - name: Auto-Generate buildozer.spec
+      run: |
+        cat << 'EOF' > buildozer.spec
+        [app]
+        title = Investor Trader Panel
+        package.name = investorapp
+        package.domain = org.test
+        source.dir = .
+        source.include_exts = py,png,jpg,jpeg,ttf,pdf
+        version = 0.1
+        requirements = python3,kivy
+        orientation = portrait
+        fullscreen = 1
+        android.archs = arm64-v8a
+        android.accept_sdk_license = True
+        p4a.branch = master
+        EOF
+
     - name: Build APK with Buildozer
       run: |
         yes | buildozer -v android debug
@@ -33,3 +51,4 @@ jobs:
       with:
         name: InvestorApp-APK
         path: bin/*.apk
+        if-no-files-found: warn
